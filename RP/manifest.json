@@ -1,0 +1,38 @@
+{
+    "format_version": 2,
+    "header": {
+        "description": "pack.description",
+        "name": "pack.name",
+        "uuid": "489d1eba-2bf9-4297-8aa5-34405e385063",
+        "pack_scope": "world",
+        "version": [ 1, 0, 0 ],
+        "min_engine_version": [ 1, 26, 60 ]
+    },
+    "modules": [
+        {
+            "type": "resources",
+            "uuid": "e85ce013-d660-4b65-b7a6-02ff4bc5ca55",
+            "version": [ 1, 0, 0 ]
+        }
+    ],
+    "dependencies": [
+        {
+            "uuid": "ed6b9fd6-8edd-49d1-bd7b-d28c987aadcb",
+            "version": [ 1, 0, 0 ]
+        }
+    ],
+    "metadata": {
+        "authors": [
+            "DARK7MC",
+            "ApprenticeNecromancer",
+            "CookieDookie145",
+            "r4isen1920",
+            "KonaDolomite",
+            "GlitchyTurtle",
+            "End_Rage",
+            "JaylyMC",
+            "TryzzMC",
+            "BedrockForge"
+        ]
+    }
+}

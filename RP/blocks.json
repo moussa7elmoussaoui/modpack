@@ -1,0 +1,9 @@
+{
+  "format_version": "1.21.40",
+  "dark7mc:soul_glass": {
+    "sound": "glass"
+  },
+  "dark7mc:script_block": {
+    "sound": "stone"
+  }
+}

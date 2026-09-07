@@ -1,0 +1,13 @@
+{
+	"format_version" : "1.8.0",
+	"animations" : {
+		"animation.morph.slime.scale" : {
+			"loop" : true,
+			"bones" : {
+				"root" : {
+					"scale": [ "variable.slime_horizontal_scale_amount", "variable.slime_vertical_scale_amount", "variable.slime_horizontal_scale_amount" ]
+				}
+			}
+		}
+	}
+}

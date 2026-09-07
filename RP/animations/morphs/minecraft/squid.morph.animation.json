@@ -1,0 +1,94 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.morph.squid.move": {
+      "anim_time_update": "query.modified_distance_moved",
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "query.is_baby ? 5.0 : 6.0",
+            0
+          ]
+        },
+        "tentacle1": {
+          "rotation": [
+            "variable.squid_tentacle_angle - this",
+            "90.0 - this",
+            0
+          ]
+        },
+        "tentacle2": {
+          "rotation": [
+            "variable.squid_tentacle_angle - this",
+            "45.0 - this",
+            0
+          ]
+        },
+        "tentacle3": {
+          "rotation": [
+            "variable.squid_tentacle_angle - this",
+            "0.0 - this",
+            0
+          ]
+        },
+        "tentacle4": {
+          "rotation": [
+            "variable.squid_tentacle_angle - this",
+            "-45.0 - this",
+            0
+          ]
+        },
+        "tentacle5": {
+          "rotation": [
+            "variable.squid_tentacle_angle - this",
+            "-90.0 - this",
+            0
+          ]
+        },
+        "tentacle6": {
+          "rotation": [
+            "variable.squid_tentacle_angle - this",
+            "-135.0 - this",
+            0
+          ]
+        },
+        "tentacle7": {
+          "rotation": [
+            "variable.squid_tentacle_angle - this",
+            "-180.0 - this",
+            0
+          ]
+        },
+        "tentacle8": {
+          "rotation": [
+            "variable.squid_tentacle_angle - this",
+            "-225.0 - this",
+            0
+          ]
+        }
+      }
+    },
+    "animation.morph.squid.rotate": {
+      "anim_time_update": "query.modified_distance_moved",
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "variable.squid_spin_rotation",
+            0
+          ]
+        },
+        "root": {
+          "rotation": [
+            "variable.squid_is_swimming ? variable.squid_swim_x_rotation : 90.0 * !query.is_gliding",
+            "variable.squid_is_swimming ? variable.squid_swim_y_rotation : query.target_y_rotation * !query.is_sleeping",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

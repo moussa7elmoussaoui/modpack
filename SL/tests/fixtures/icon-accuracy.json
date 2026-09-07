@@ -1,0 +1,1231 @@
+{
+  "version": 2,
+  "description": "Consistency of generated output with the current bundled RP icons, not an independent Blockbench accuracy benchmark. Corrected output pixel hashes are separately pinned in icon-output-baseline.json.",
+  "bundled": [
+    {
+      "key": "wide/chandler",
+      "fingerprint": "55c101e3ad217daca48aac6a6d386b7919680ab1df2cf44fe0c969f6e7eb07f6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/dantdm",
+      "fingerprint": "1dba9322be76f23e18d1673218d1790af70424d95b41a4983bd97cd13c111b01",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/dark7mc",
+      "fingerprint": "447d47e9647d2f4920502d80b71fcc99105daf69e0e64e0462c24aabffe66470",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/dr_donut",
+      "fingerprint": "331d76a3faf9c5e75d8f61018d2a50ad8d2bfb5b5fcbfed5f44e68ad0534e7a0",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/dream",
+      "fingerprint": "3ac2c33f55c751cbe57b970e705b5dcd257262da83713d8599f8154784fb2580",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/georgenotfound",
+      "fingerprint": "3cc1e4221e8a1640de6f880d61b8e95a0d7ba9e05e1a3f01637974d07230cd66",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/grox",
+      "fingerprint": "33d53c7adbe3931e643eeac90af913109dc1238503d8a8ccd8f004df585dc52a",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/mrbeast",
+      "fingerprint": "e33cddf3a518f893edf38c082e78e6fcb8b59463b5595708c7c9c3f310c9f3e6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/mumbo_jumbo",
+      "fingerprint": "de79e8aba27e38d569998b162451ae31463ea7be1a4bc3b83053b1bb291fad5d",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/pewdiepie",
+      "fingerprint": "e80c8c661e247dffa44135563a4af0a16341fbffd3ca98567ec95b2e8b8f4654",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/ph1lza",
+      "fingerprint": "175673ff83e439f363dd1d9b2e179b9bc0f19932aaac55657259b21a1fa28063",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/prestonplayz",
+      "fingerprint": "4334b25a94e89c3266d5dcf6a4b699e88e78f073e4b16a80ccf883cf5d2069ba",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/ramboo",
+      "fingerprint": "8e47f2a47bf2a7b5db000605b2cb91dd5012f351d77587d117fa232607a94634",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/sapnap",
+      "fingerprint": "ec10393c8419299d50eb14dc1b564a6bc8cd339e8f2735b4b5c4152f09caf555",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/stampy",
+      "fingerprint": "a57e34dad8baa23f7596c64d4616e6373ccd09ba41385d14ea1f4bfa0d442867",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/steve",
+      "fingerprint": "00dd75a74fdc4296c64e9361313df36b1bfafdd0c410e63ed5f69fb0152bc4d1",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/technoblade",
+      "fingerprint": "5303d30007ff9eaa6fdd4b8aa2905322dfef7ae76d6f9f55d264b2c35b43082d",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/tommyinnit",
+      "fingerprint": "7be76b04ff8f38d58a5e5f76dcfed7ae35ac094a0fe251cd12435e456d84aee6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/unspeakable",
+      "fingerprint": "f2c0a750788864c54e305e5a7a3b6610f87a5c9aa2f04713921d93f2b158eabb",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/urban7mc",
+      "fingerprint": "8251c5f78d4c1b3e72aebc930c5bf8cdac603a0c4dfb17e938d3c3f36f93ab8d",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "wide/wemmbu",
+      "fingerprint": "eabf0e1c98c21bcb33174f9328e4a56abb2339e85b769e2f252a666a2a6d20d9",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/alex",
+      "fingerprint": "5b8ab4a97934a6cc38c4bd0c3f9dcabc423516b25af5f476beb981d99f5ed5e7",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/aphmau",
+      "fingerprint": "c3097e7b373c30b02fd940bfab328ebd53b2c8e7ad2e58f13242e715a1ae13a9",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/fundy",
+      "fingerprint": "667be923628d0e915f76155fd34e15da1fadf638922b0c2f9b7949b7e2504494",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/grian",
+      "fingerprint": "54c8e1df0c93a42dd2b19f974295e17fcf469ca3a4018eeca8324e9d2d9ff5d4",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s001",
+      "fingerprint": "56b5276adcdeb38369804191198262415ea130d8ccde21d70ae03a94466caed9",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s002",
+      "fingerprint": "ae9b1b70c4a01853ddd11f7823ccdd43870bfa77ba5aa2abd4179482b35be903",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s003",
+      "fingerprint": "e0ee1d4123c8ea52bc4775298805f05d6a97aca978a844815ca4b9fe1d3f438f",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s004",
+      "fingerprint": "775067ea2ff19cca588b1278954e4154e4847a96d980e1cb85e273f4dc821a8b",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s005",
+      "fingerprint": "2165e5228ad8ceae859f9404a561803a93cd20849d07b2b2b8e86d8604eab04a",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s006",
+      "fingerprint": "76e986d67f9bf0017309ca3cfb493b10e94199e524f5974cd3267f4bc020cce8",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s007",
+      "fingerprint": "797b32529066b3c6cd7d8aa9a33ca33537d59a272df84b87b254cd6b967a82df",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s008",
+      "fingerprint": "3b2b7d18b49cc8228b7ec933a6b69428b229fa8bfee6b977b5cb7c854b1ce611",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s009",
+      "fingerprint": "a4ec2e1ae374c5fc5c4685076323502c636b2f68fb500b04d5578ec8c9ba3ff2",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s010",
+      "fingerprint": "96631fe50750e600f59b1cb1144dc7251695200cef2c1d07745db1f1087ad942",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s011",
+      "fingerprint": "f9dbf27dad3540835f07d644e7ecfac7258a7b05eecedc38da64890d5cff4367",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s012",
+      "fingerprint": "e30ee7eaa561684c24f3a2f3484ee5570f97450e4b9eb71cd9501691e8d26a2a",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s013",
+      "fingerprint": "07e37af219569b62707de3812b39ea6726aef476a05b179fd69281ef455a05e8",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s014",
+      "fingerprint": "9d8b8185cf3f6879da60f807a53ec026df8f72e4c641a2202bf9b089693894de",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s015",
+      "fingerprint": "b77ce779f06e4a627ba75886f5e3492e67992e42a0c0b91eccc2876416ef7f69",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s016",
+      "fingerprint": "46caec5d21e3e2b9e72fd84c330067d31ace152c2f9261f86c3c3d27d61cb699",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s017",
+      "fingerprint": "5b0704ca7ed622dff1a3dd20dd1ed9dec16ff921a4cf544ded39b674a07c3284",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s018",
+      "fingerprint": "6d94ca1eb0b911abbb66868d32890eb14f417e21c560eeec1c17e765c235ee5b",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s019",
+      "fingerprint": "8ccfcf9cb42a22e925e67db5a1fe5f0fcfd9962d4d0373e3f66cb2831e60fc61",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s020",
+      "fingerprint": "c336abd4d56170b0849d56c9612386112068981652fdd8dfc7154a32903c699e",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s021",
+      "fingerprint": "067224f9dd02e6df419882fa9f055c1e908fc3de16519379976905a311f1f20c",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s022",
+      "fingerprint": "840e88902a95915730877ea77b1b35e26597c96a3007d697c02eb3303d5d20ac",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s023",
+      "fingerprint": "f206933f0c45b688d82780737a47798da12c3ffc6d30bf0495fb9f8e68d6ecb9",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s024",
+      "fingerprint": "b89e8d6b601e2deaaa79b0e7f833488dfaf43d312a00ffa08815960456aef8fe",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s025",
+      "fingerprint": "aee489bd8f91d082e3a595888bc788c7cf4c54c383e06e3caafcc66ed20c65d8",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s026",
+      "fingerprint": "96564acc3f97965b6646d5b82579114ea2e608abcfba2a50f2b655da6492b89f",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s027",
+      "fingerprint": "3707cad9e19b16ced1109b4e99fb47b6e156bcc8714905c18fe913587c6118a6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s028",
+      "fingerprint": "7d25ab9f653e0891e9f34f7e94fbba3a30438ed0312f919c729f7e5258968482",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s029",
+      "fingerprint": "01cedd1c83e6e257db3b2f4690d2403f5a1adc964c8e41d0174edef1db28e113",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s030",
+      "fingerprint": "783e30018dc9396216863ccdcd3d7303e1633aa323c2b0a90b642c1ecc816b3d",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s031",
+      "fingerprint": "9a5b65d9e7d20917faf1b2370f0060513248cae1ecc7791f8e710c4cd750cd13",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s032",
+      "fingerprint": "0dce456976f84fe36af7cf99c5287fba91e38fe54ebfd1607ba526433e59af41",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s033",
+      "fingerprint": "f373936d747674c97d12ed7240211b25ff2955eb40ec3787d88ba8237bc9e1f0",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s034",
+      "fingerprint": "27b208f41ca005908835c3361c04ba704a8c50fdb9f4bb8f40bfe4341fa43a94",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s035",
+      "fingerprint": "59cc7dd7d171d308c24433b20842d3ab801803f2d332d9837000dfd805f16934",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s036",
+      "fingerprint": "8999d0b64635446c210ee2f531576a3c3bd3f4d5b002d5d0585cf0f2b716402f",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s037",
+      "fingerprint": "c6421ed399817101dcb56e63cdbb5db3bed39e00d3737e4ae88933cd62a66aa5",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s038",
+      "fingerprint": "4efe6561592705bf3ba757e8110d5323b21c9aaeb170901cc622c54330858090",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s039",
+      "fingerprint": "3b530c86da5014588b735ca04e3a42ec0a2a9a618f1535df7d277d7070ba0720",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s040",
+      "fingerprint": "b57ee69d6238a230cd8e8dfcb7f4895a6b983d90e3902f32759f4b21504bd2c4",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s041",
+      "fingerprint": "81f83b20c3d29005729e10c9f8fba34c5e40d78d11cf364c4f0f62172d1166e6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s042",
+      "fingerprint": "bcf20bb0713b7959557df5090f33534f217206d3abf30f8f90374531ff73136d",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s043",
+      "fingerprint": "2453ca7063b93c78d0abc38c24e65c092a5976b8a23f1821195f39188e015f2b",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s044",
+      "fingerprint": "b28fbb03b0a4132440925d2d879ba91c4543c1f5cf8a130d474a4071204852b8",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s045",
+      "fingerprint": "5f10734f597d194c4e314dff0acb3d91bde0d0cd67d1fb6019584ad45e9996dc",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s046",
+      "fingerprint": "862b141bb24d08170a55a4598d4dd1a80563e4bd280368d7bdee155afc3a7b29",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s047",
+      "fingerprint": "601facbc848821c7f15faf3bd54bf21f9593625550a738f6ed342ccbc6de10ab",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s048",
+      "fingerprint": "947c743e72c1f2b86d04579bc07be171211bbdf93c161eccbea41a9c6254f788",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s049",
+      "fingerprint": "f3695d5fe72bc32eff140596790fbfaa26b1a132fbb8053cf607b954bbe5fd07",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s050",
+      "fingerprint": "868bf6ecb6a5b7d017751ec23c5a5dd1f59f4641a74d52910f2da18cd947a309",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s051",
+      "fingerprint": "8dba1ca6bc9686bef0196fb1b4338e08efd49e9f33acc66cf7a7b7c2ff5aa856",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s052",
+      "fingerprint": "26183fd9488612ac37959dc9ea6b1bc01e9b5944f7a9c2caf322295427052d45",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s053",
+      "fingerprint": "10dfb34eaeab1a640c40418057101f70a4f90607e412b3d98eca2bd9f39a3188",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s054",
+      "fingerprint": "e3ecd7aa792d294bfee8fd53aec932a6fd654b7a742fea4b64721fea2a969e3c",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s055",
+      "fingerprint": "657c8a7feaf679787d1aacff2524be5d7e883b0d45186e953bc46635a81759bf",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s056",
+      "fingerprint": "5119849fb311720fc37850b60b938a1c2034b23e36b3ee53e8cc2a694b6f862a",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s057",
+      "fingerprint": "d005af79f3597604ffdb9d40b828d86521af11ddfbaeb0b32fff0397b547978f",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s058",
+      "fingerprint": "7e226a04787aefe13b3f1156f6b8321fe668dc99a4903cfc1d211e57547e28f1",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s059",
+      "fingerprint": "5ad1a9b5c4bf5da4a25e213ae34c91ed83a21d91dc6d6743d6d10dfda512a58a",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s060",
+      "fingerprint": "0e7332b2daef6ffbd6c7f6edefd3b05c7c0f2500809ea6b5de6917beab140a09",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s061",
+      "fingerprint": "f46cc91666e774236ed74b5944f18726642b8e03c7f115779f5a9fd124a1e2f6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s062",
+      "fingerprint": "7cbb2facef32f19898d2e5c6a62f461a904dd96bc02833029e4064feff9be84b",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s063",
+      "fingerprint": "8aa7fc3c240c850f23f85ce6347df583c9af652c3049f1a99d9cf3b25e0bd45c",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s064",
+      "fingerprint": "e8cc980f87ff19380a8b3de4d4b37dc83039ea2528521cde07974a15a8e1257e",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s065",
+      "fingerprint": "56b6356252647b9eb9a5c73d304560bd364bc2b0fb08b2cb43c2b5c80f2a156b",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s066",
+      "fingerprint": "0ba889e7ee74dcd8dd69b68febe0b43f1a82a2e532e344d607e123cb0d7b2b17",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s067",
+      "fingerprint": "ca70100b59b37502a662cbea35b2cb1e70213e6e35835d41b9087f221186a8f9",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s068",
+      "fingerprint": "bbc9c8ff6514f9be887351a9b3f0666eeac3146c4fb312c6234adb755dc17e7d",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s069",
+      "fingerprint": "c1a2134882f3a1c5aebf1f5cf7e965671396da40ba74238fac4955f35ea7ce49",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s070",
+      "fingerprint": "f62b656025863618099d7f3b7e5766d441f37d05aefa67a5bc4292a2478eec82",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s071",
+      "fingerprint": "c6a4e13cdc37294cd848d2d5766e1f592ecb3121467373e997244159d6d4eac3",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s072",
+      "fingerprint": "3d7e9d300e9641d8584d252d7b83db8c6278dc4207691959649add7f09195623",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s073",
+      "fingerprint": "a50c41f8f4644f883472624b21a51add6265d44e78c16ff0d0bfb001dc8abdb6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s074",
+      "fingerprint": "a19709db8cf84c69a11c16189e4bf3aaf4d282b8a673f4b25979081ac7c34d69",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s075",
+      "fingerprint": "9f5b4a376155fc6892e7799f3181457a8aa0a8317ab4406c71c17d829d374468",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s076",
+      "fingerprint": "9715de25413d4746e786d06bfb60f7efaf66a0e30130c454f59c4e81fe2ad2ac",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s077",
+      "fingerprint": "e40a91f06ae5dfb61d1605be65f76dc922ffe223ba85f8504eef606c100e9829",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s078",
+      "fingerprint": "b3e06f4a42a0ce19c0a20ee8621c716198636c3cd1b1282b6045cfc2ae6d80ef",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s079",
+      "fingerprint": "02f77c8c031f054e63e26593f8a7ee2c9283d38c2152cdf6c0ed7e70a384e031",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s080",
+      "fingerprint": "cb01c76ab409eec6503acad41c675d9f1b854cae0028779baf8911be5dacceba",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s081",
+      "fingerprint": "e90bfb07fd85815eb7491c4a7850eb5914ca28d40693d254f5be22ce781ee34d",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s082",
+      "fingerprint": "1f615b0f17bfa5799a15bb5763a136fbb586cb1ec2495bf8af9a355d26dd6f37",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s083",
+      "fingerprint": "6755c1280f27901355dce117449e4509b5fc212518f6f8eff61eef242304c450",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s084",
+      "fingerprint": "a9b08fb51547c26636d6167b89f7019e40f0cc9d9d67c76c447256e05a7b6b14",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s085",
+      "fingerprint": "4fe7b95a831d3fd5cf7fb00777db1f938367a7131cb5e201d25b964b8e5df676",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s086",
+      "fingerprint": "fb0472fb437289f19b516e7bad1d57ab4dfb7b9544071be5adabda117f80fd88",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s087",
+      "fingerprint": "a1e980f8e70b2585e10182e73d9fff6da3dad7e4f819b004a02742217d5c48c4",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s088",
+      "fingerprint": "24ef908cd982df3835ab6a11427f2e134f02df7680400e9740bd542ae6de2221",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s089",
+      "fingerprint": "9eacc1f617a56b0722f4516341da428b7750fd839ebf435e6908c16708d544c9",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s090",
+      "fingerprint": "dabdf9e62cd81bdeb214a6dbc6c1349057cb3764b0eec250816aadb6a50cf927",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s091",
+      "fingerprint": "b4083830d7534fe2d60a9bba7d64f477ada55f83c5c509e4600828daace6ed76",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s092",
+      "fingerprint": "453b6718ee9193a954b9982ed5779867779e918247464faa0f77b2b42cab2727",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s093",
+      "fingerprint": "bbe092c0cf519a5dadc1ed1330a224d995207d8afee3c8faab807f45f2ef0cf7",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s094",
+      "fingerprint": "4d182932bfc182386bd8ba4377fd5d02e76ec32b46b0b7aa365d7d1029b23b75",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s095",
+      "fingerprint": "0bb78edd7d2ab0d6eeb648300433634be9b3b4975b970f30e8a0df0f03422ef2",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s096",
+      "fingerprint": "b6ae184e4e3626e83089771b0fc7b52e29adc574efd8717199136532731a138f",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s097",
+      "fingerprint": "23c43dadaa9696960173309dab21fced333c8c79bf18644830bd9dc0723e5f2d",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s098",
+      "fingerprint": "22685dedb9671d8b360e2bc5f33c501394280548b3ba6ecaa0640273846d9a82",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s099",
+      "fingerprint": "890b85693467ac253814dada2b519ea2775b978cca95b5750aff5c64e55e5750",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s100",
+      "fingerprint": "ae2901842916ffbb9a61ff6065a0de96392c71cec2af88307bac4b2fa5cf00f6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s101",
+      "fingerprint": "005d79a5cf4c37e2f9120703c1a39cbf0700be1c139a1f58dca805e4f012b2cb",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s102",
+      "fingerprint": "5e816621d47a98de3b5a3b7a1948461ada16b07134f396c88774c232527152ae",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s103",
+      "fingerprint": "147d7ee2209477d142ed8227b4399da72c77411f78c596652e8a0cbeeff68416",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s104",
+      "fingerprint": "1baf25fd617844fe496604074cb54795e19b2f4f9929478673b4f20e2edd66ee",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s105",
+      "fingerprint": "7163a5fb27d6d74fbd04400ebe3500cb961c5e4f76ce4d730c3038abc118689b",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s106",
+      "fingerprint": "8e890d4321e7631d4be08fa93c14e0757c858a4ff649c94e1d54c9230d6e49ed",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s107",
+      "fingerprint": "6f9adee1dbef5c0f40fc67f238d4bdd63ebe90580c1219c8282184e4048e42ba",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s108",
+      "fingerprint": "1c8b38656df98cf365817cacae6569ee33b60d462808fdf6a65cc38a32f3d2c3",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s109",
+      "fingerprint": "5f49acf99a0ee92bd8269f0dc7f16f8b2601087cac5e4df575aed484aacaad01",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s110",
+      "fingerprint": "096c21c682edbe8d717784408391bbdd5bfc7dd2594664dca4bbe85dcd80fbe1",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s111",
+      "fingerprint": "941381f40609f0ff7a9217aeedbb8e34b22c74131913536f7f581012f7748ca8",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s112",
+      "fingerprint": "56cec48f31e75c6081ebc9cfa67d1cb7e8544adbcebee1345feda32eecf4c95f",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s113",
+      "fingerprint": "c149f8e5061734da4d5adeef81168e45020cb8e013e0708435b3d71229563268",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s114",
+      "fingerprint": "1c9258ea6a6d94386d9f1646fa30d71590a0d0c7cef2e0ac5254cb3484f3bf81",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s115",
+      "fingerprint": "c15e9f8bf1222f54e88b735b532942d1b9b9e946950fdb3ca8d511966e1f0726",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s116",
+      "fingerprint": "ce5a28454607db5a3ef73a4a85f665df1929f1a4421f687bf2beb13f6d80c4af",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s117",
+      "fingerprint": "1e484df8601d8a3e9cfe67a039d34c8a5fe114bf0f0cb2dc7ec03e24f751becf",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s118",
+      "fingerprint": "65691e101e09a61a0932034fd158aa668e5058406f3d3ca5c06890599dded5c9",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s119",
+      "fingerprint": "64a292a76e5db1eaf83bc9236a51ffa3b534c137e4958af3b092c2a629bac018",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s120",
+      "fingerprint": "58e29e5520e8bfaaa0170f57452cbcb22092a73b6ff585cd728cbf18f3664ba7",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s121",
+      "fingerprint": "a37556a5a8078d76ac86a7532b76bdd3cb763486e23e0cfd619973fcb46bdaf9",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s122",
+      "fingerprint": "c593df1bbe9edbdd6e32ffcf9c2115758053a140273be17f107d2900e8b11cf0",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s123",
+      "fingerprint": "55c4445bbb6ec9a453c2cfa78791e782c1808c59f1aa44ee740eb2c6f5c9e74a",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s124",
+      "fingerprint": "b23d057429a3c7d51a40d53f2dfc143687b469c486440782635ed1ef43571f21",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s125",
+      "fingerprint": "595400f63f68f5be5759e2f92777c62e29fb5b1d8d3a18a3fc38bf3cc8e3c6c6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s126",
+      "fingerprint": "0f3c89d9a309c3b46b0a1ac7cd58dbf053e19c7f3ac1083a79919d6638d47342",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s127",
+      "fingerprint": "4bb388cb1db40bca2006cae6c0e6ce75d7aa8faba00f026412cff17398e45115",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s128",
+      "fingerprint": "3b5ca1ebd475dd11992b6d828c5a361b4a9e8158e530683b0070eee59204ea1a",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s129",
+      "fingerprint": "5ca7ea692b8edb2886e88ee3b909d9c7f48d45b30f71c604c1f63cfff1e1e61d",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s130",
+      "fingerprint": "da7b005777b963750db37cbf701c860d989b948758102d5e5ccad597ecef0e0f",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s131",
+      "fingerprint": "770da46261a512204bc5d1669cf9eb86abece25d5cd34111d03dfae0dcc67a2b",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s132",
+      "fingerprint": "275aa449706f58a129e3671691c427074192c4b4ce89f2992d020813e7e9ea7e",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s133",
+      "fingerprint": "ec86e2f3332bb8b4f0f4ceb260eef8e0ffc69efaa197cd70b6ebc5acb6aace04",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s134",
+      "fingerprint": "6f7ca8bc3c0f43035114af14e63855e64c1dbe7542c2a869a2e93513d90e339b",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s135",
+      "fingerprint": "b607989b248843a64ccb40baf757027b41ca53e2dd7d4b8d2e2417392dfdd0db",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s136",
+      "fingerprint": "3597147890fb88f4a3d4bd55bec41d3665059a0a8a1a0d721f53bddba21b3300",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s137",
+      "fingerprint": "dafa883ae8549c4c9a4b2b86b3d9be382c6a34d13d16b5b39840de21a81bb282",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s138",
+      "fingerprint": "f560b9b5a9a3cfe5fb535d1624ae7e525ddee93c4244732938ffdc9ef8c64277",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s139",
+      "fingerprint": "0157a4be609db5b6c0fabc728279c86f15670e948268a8bcd6caffce7518a863",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s140",
+      "fingerprint": "9999e4cbd067067dd09d61ace657abf322aa21de06ec15bdba3995a9fda7b3a6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s141",
+      "fingerprint": "69a7e47783c865e53168ac136e7735366b4aae9a6cb61aa3824b1f7009294b01",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s142",
+      "fingerprint": "598753c7190566d6a52586f20d3d6a29e007387830b2b7f660c13c552d0e27a6",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s143",
+      "fingerprint": "b52dd7cb9458128675ec77e2f82678b450f06d6565e32c08f6b9f2070f60c6f0",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s144",
+      "fingerprint": "8e126bc03e84daa96789d577e7f7b77dd16980ccbb80ee26a0b4f617e5bf1e82",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s145",
+      "fingerprint": "94ff0edd48fe9e576e9c72e5cf43ce85f3419445e234df3fddfc19b5706ad9ee",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s146",
+      "fingerprint": "970d54521f51ef5afc67985264ef3f062422cf9456d34a2810e03a31f0cbfe08",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s147",
+      "fingerprint": "b5e557e6279dc1b35da9910030daa09633b9439589a07e4ad9a643e39bf18ed3",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s148",
+      "fingerprint": "42cf83be6f463a794e9e019ddb37c3d4ca923b38c0b76e687539e0f8670bd22c",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s149",
+      "fingerprint": "734a647160c4423b291294b7cdaf9c2ecf86ef2938bdd30d0c4a23185f45988b",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    },
+    {
+      "key": "slim/s150",
+      "fingerprint": "650aeed28dc0c4798d205fb9e319c2edbbd86c55051132d20a7449884542d7eb",
+      "silhouetteOverlap": 1,
+      "exactVisiblePixelFraction": 1,
+      "pixelError": 0
+    }
+  ]
+}

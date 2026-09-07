@@ -1,0 +1,59 @@
+{
+	"format_version" : "1.8.0",
+  "animations": {
+    "animation.morph.chicken.general": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [ "-this", 0.0, 0.0 ]
+        },
+        "wing0": {
+          "rotation": [ 0.0, 0.0, "variable.chicken_wing_flap - this" ]
+        },
+        "wing1": {
+          "rotation": [ 0.0, 0.0, "-variable.chicken_wing_flap - this" ]
+        }
+      }
+    },
+    "animation.morph.chicken.move": {
+      "loop": true,
+      "bones": {
+        "leg0": {
+          "rotation": [ "math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed *  80.0", 0.0, 0.0 ]
+        },
+        "leg1": {
+          "rotation": [ "math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed * -80.0", 0.0, 0.0 ]
+        }
+      }
+    },
+    "animation.morph.chicken.sleeping": {
+        "loop": true,
+        "bones": {
+            "leg0": {
+                "position": [
+                    0,
+                    0,
+                    -2
+                ],
+                "rotation": [
+                    "-90.0 - this",
+                    "30.0 - this",
+                    "-this"
+                ]
+            },
+            "leg1": {
+                "position": [
+                    0,
+                    0,
+                    -2
+                ],
+                "rotation": [
+                    "-90.0 - this",
+                    "-30.0 - this",
+                    "-this"
+                ]
+            }
+        }
+    }
+  }
+}

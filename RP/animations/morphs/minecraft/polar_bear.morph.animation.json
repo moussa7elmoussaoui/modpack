@@ -1,0 +1,28 @@
+{
+	"format_version" : "1.8.0",
+	"animations" : {
+		"animation.morph.polar_bear.move" : {
+			"loop" : true,
+			"bones" : {
+				"body" : {
+					"position" : [ 0.0, "15 - 2 * variable.polar_bear_standing_scale - this", 0.0 ],
+					"rotation" : [ "(-(variable.polar_bear_standing_scale) * 63) - this", 0.0, 0.0 ]
+				},
+				"leg0" : {
+					"position" : [ 0.0, "-1 * variable.polar_bear_standing_scale", "6 * variable.polar_bear_standing_scale" ],
+					"rotation" : [ "variable.polar_bear_standing_scale * 63", 0.0, 0.0 ]
+				},
+				"leg1" : {
+					"position" : [ 0.0, "-1 * variable.polar_bear_standing_scale", "6 * variable.polar_bear_standing_scale" ],
+					"rotation" : [ "variable.polar_bear_standing_scale * 63", 0.0, 0.0 ]
+				},
+				"leg2" : {
+					"rotation" : [ "(variable.polar_bear_standing_scale >= 1) ? (variable.polar_bear_standing_scale * 81) - this : 0", 0.0, 0.0 ]
+				},
+				"leg3" : {
+					"rotation" : [ "(variable.polar_bear_standing_scale >= 1) ? (variable.polar_bear_standing_scale * 81) - this : 0", 0.0, 0.0 ]
+				}
+			}
+		}
+	}
+}

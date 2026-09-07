@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.morph.sheep.grazing": {
+      "loop": true,
+      "bones": {
+        "_head": {
+          "position": [0.0, "query.is_baby ? -2.5 : -9.0", 0.0],
+          "rotation": ["180.0 * (0.2 + 0.07 * math.sin(query.anim_time * 1027.74375)) - this", 0.0, 0.0]
+        }
+      }
+    },
+    "animation.morph.sheep.setup": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": ["query.is_baby ? 0.0 : -this", 0.0, 0.0]
+        },
+        "_head": {
+          "position": [0.0, "query.is_baby ? 0.0 : (18.0 - this)", 0.0]
+        }
+      }
+    }
+  }
+}
