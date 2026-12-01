@@ -9,16 +9,19 @@ const SPACE_STEP_MIN_GAIN = 0.08;
 const SPRINT_DISTANCE = 6;
 const NAVIGATION_LEG_DISTANCE = 16;
 const NAVIGATION_REISSUE_TICKS = 40;
+const NAVIGATION_MIN_REISSUE_TICKS = 6;
+const REPATH_TARGET_MOVE = 1.5;
+const REPATH_CLOSE_RANGE = 10;
+const STALL_CHECK_TICKS = 4;
+const STALL_MIN_MOVE = 0.15;
 const ROUTE_STUCK_TICKS = 100;
 const STEP_HOP_COOLDOWN = 6;
-const SPRINT_HOP_INTERVAL = 24;
 export const SPRINT_JUMP_COOLDOWN = 16;
 
 export function newBrain() {
   return {
     rejected: new Set(),
     status: "Waiting",
-    nextSprintHopAt: system.currentTick + SPRINT_HOP_INTERVAL,
     lastSprintStepHopAt: -100
   };
 }
@@ -77,7 +80,7 @@ export function setStatus(brain, text) {
   brain.status = text;
 }
 
-function sprintJump(player, brain, destination) {
+function jumpForStepUp(player, brain, destination) {
   const now = system.currentTick;
   if (!player.isOnGround || player.isInWater || !player.isSprinting || brain.nextSprintJumpAt > now) return;
   const dx = destination.x - player.location.x;
@@ -95,25 +98,13 @@ function sprintJump(player, brain, destination) {
   const nearFeet = blockAt(player.dimension, near);
   const nearHead = blockAt(player.dimension, offset(near, 0, 1, 0));
   const nearTop = blockAt(player.dimension, offset(near, 0, 2, 0));
-  const clearLane = safeFeet(player.dimension, near);
   const stepUp = nearFeet && !nearFeet.isAir && !nearFeet.isLiquid && nearHead?.isAir && nearTop?.isAir;
-  if (brain.nextSprintHopAt === undefined) brain.nextSprintHopAt = now + SPRINT_HOP_INTERVAL;
   try {
     if (player.getVelocity().y > 0.08) return;
   } catch {
   }
-  if (stepUp) {
-    if (now - (brain.lastSprintStepHopAt ?? -100) < STEP_HOP_COOLDOWN) return;
-    brain.lastSprintStepHopAt = now;
-    brain.nextSprintHopAt = now + SPRINT_HOP_INTERVAL;
-    try {
-      player.jump();
-    } catch {
-    }
-    return;
-  }
-  if (!clearLane || now < brain.nextSprintHopAt) return;
-  brain.nextSprintHopAt = now + SPRINT_HOP_INTERVAL;
+  if (!stepUp || now - (brain.lastSprintStepHopAt ?? -100) < STEP_HOP_COOLDOWN) return;
+  brain.lastSprintStepHopAt = now;
   try {
     player.jump();
   } catch {
@@ -142,6 +133,18 @@ function routeFor(player, brain, key) {
     return undefined;
   }
   return route;
+}
+
+function routeIsStalled(player, route, now) {
+  const mark = route.stallMark;
+  if (!mark || now - mark.tick >= STALL_CHECK_TICKS) {
+    const moved = mark
+      ? Math.hypot(player.location.x - mark.x, player.location.z - mark.z)
+      : Infinity;
+    route.stalled = moved < STALL_MIN_MOVE;
+    route.stallMark = { tick: now, x: player.location.x, z: player.location.z };
+  }
+  return route.stalled === true;
 }
 
 function navigationLeg(player, destination, maxDistance = NAVIGATION_LEG_DISTANCE) {
@@ -238,7 +241,7 @@ export function reach(player, brain, position, radius = 0.9) {
     }
     route.issued = now;
   }
-  if (sprinting) sprintJump(player, brain, route.waypoint);
+  if (sprinting) jumpForStepUp(player, brain, route.waypoint);
   return "moving";
 }
 
@@ -270,7 +273,13 @@ export function followEntity(player, brain, target, radius = 2, sprintDistance =
     }
   }
   if (!player.isOnGround) return "moving";
-  if (now - route.issued >= NAVIGATION_REISSUE_TICKS) {
+  const targetMoved = !route.targetAt ||
+    distanceSquared(route.targetAt, target.location) >= REPATH_TARGET_MOVE ** 2;
+  const earlyRepath = distance <= REPATH_CLOSE_RANGE ** 2 &&
+    now - route.issued >= NAVIGATION_MIN_REISSUE_TICKS &&
+    (targetMoved || routeIsStalled(player, route, now));
+  if (now - route.issued >= NAVIGATION_REISSUE_TICKS || earlyRepath) {
+    route.targetAt = { ...target.location };
     let result;
     try {
       result = player.navigateToEntity(target, 1);
@@ -301,7 +310,7 @@ export function followEntity(player, brain, target, radius = 2, sprintDistance =
     }
     route.issued = now;
   }
-  if (sprinting) sprintJump(player, brain, target.location);
+  if (sprinting) jumpForStepUp(player, brain, target.location);
   return "moving";
 }
 

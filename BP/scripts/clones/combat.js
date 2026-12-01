@@ -11,15 +11,17 @@ import {
 import { durabilityScore, enchantmentLevel } from "./equipment";
 import { clonePersonality } from "./personality";
 
-const COMBAT_STRAFE_SPEED = 0.55;
+const COMBAT_STRAFE_SPEED = 0.35;
 const COMBAT_STRAFE_TICKS = 3;
 const COMBAT_STRAFE_COOLDOWN = 8;
 const COMBO_HIT_WINDOW = 24;
 const COMBO_HIT_COUNT = 3;
 const COMBO_LAUNCH_IMPULSE = 0.2;
-const COMBO_FOLLOW_SPEED = 0.68;
+const COMBO_FOLLOW_SPEED = 0.5;
 const COMBO_FOLLOW_TICKS = 2;
 const COMBO_FOLLOW_COOLDOWN = 4;
+const PLAYER_MELEE_ATTACK_RANGE = 2.5;
+const PLAYER_MELEE_APPROACH_RADIUS = 2.2;
 const BOW_MAX_RANGE = 24;
 const BOW_MIN_RANGE = 4.25;
 const BOW_DRAW_TICKS = 20;
@@ -654,7 +656,9 @@ export function attackNamedTarget(player, brain, inventory, order) {
   }
   if (brain.combatMovementMode && brain.combatMovementTargetId === target.id) return {};
   if (combatBow(player, brain, inventory, target, order)) return {};
-  const inAttackRange = distanceSquared(player.location, target.location) <= 3 ** 2;
+  const attackRange = target.typeId === "minecraft:player" ? PLAYER_MELEE_ATTACK_RANGE : 3;
+  const approachRadius = target.typeId === "minecraft:player" ? PLAYER_MELEE_APPROACH_RADIUS : 1.5;
+  const inAttackRange = distanceSquared(player.location, target.location) <= attackRange ** 2;
   const visible = inAttackRange && attackLineClear(player, target);
   if (!inAttackRange || !visible) {
     if (brain.attackBlockedUntil?.get(target.id) > system.currentTick) {
@@ -665,7 +669,7 @@ export function attackNamedTarget(player, brain, inventory, order) {
     setStatus(brain, inAttackRange ? `Closing in on ${order.targetName}` : `Approaching ${order.targetName}`);
     const movement = inAttackRange
       ? approachCombatAngle(player, brain, target)
-      : pursueTarget(player, brain, target);
+      : pursueTarget(player, brain, target, approachRadius);
     if (movement === "blocked") {
       brain.attackBlockedUntil ??= new Map();
       brain.attackBlockedUntil.set(target.id, system.currentTick + 40);

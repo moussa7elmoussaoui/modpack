@@ -74,6 +74,10 @@ export function isOwner(player) {
   return player instanceof Player && player.isValid && player.name === OWNER_NAME;
 }
 
+export function hasAvailableClone(player) {
+  return isOwner(player) && [...live.values()].some(actor => isAlive(actor.player));
+}
+
 export function requireCloneAccess(player, slot = 1) {
   if (!isOwner(player)) throw new LocalizedError("clones.error.owner");
   if (!Number.isInteger(slot) || slot < 1 || slot > CLONE_COUNT) throw new LocalizedError("clones.error.number");
@@ -86,6 +90,16 @@ function isAlive(player) {
   return player?.isValid === true && (player.getComponent(EntityComponentTypes.Health)?.currentValue ?? 0) > 0;
 }
 
+function speakThroughAvailableClone(message) {
+  const actor = [...live.values()].find(candidate => isAlive(candidate.player));
+  if (!actor) return;
+  try {
+    simulatedPlayerChat(actor.player, message);
+  } catch (error) {
+    console.warn(`[Clones] Could not send clone notice: ${String(error?.message ?? error)}`);
+  }
+}
+
 function canWork(player) {
   return isAlive(player) && player.dimension.id === OVERWORLD && player.getGameMode() !== GameMode.Spectator;
 }
@@ -95,7 +109,7 @@ function showRuntimeError(error) {
   if (message === lastRuntimeError) return;
   lastRuntimeError = message;
   console.warn(`[Clones] ${message}`);
-  if (isOwner(owner)) owner.sendMessage(`Clones are temporarily unavailable. ${message}`);
+  speakThroughAvailableClone("I hit a problem on our end. Please try again in a moment.");
 }
 
 function startStorage() {
@@ -394,7 +408,7 @@ function handleDeath(actor) {
     record.remaining += system.currentTick - lastClockTick;
   }
   saveState();
-  if (isOwner(owner)) owner.sendMessage(`Clone ${slot} died and will return in three Minecraft days.`);
+  speakThroughAvailableClone(`Clone ${slot} died and will return in three Minecraft days.`);
   system.run(() => { if (player.isValid) player.disconnect(); });
 }
 
@@ -531,10 +545,15 @@ export function rosterFor(viewer) {
     const actor = live.get(slot);
     const ready = isAlive(actor?.player);
     const seconds = Math.ceil(record.remaining / 20);
-    const cooldown = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    const respawnIn = [
+      minutes ? `${minutes} minute${minutes === 1 ? "" : "s"}` : undefined,
+      remainingSeconds ? `${remainingSeconds} second${remainingSeconds === 1 ? "" : "s"}` : undefined
+    ].filter(Boolean).join(" and ");
     return {
-      slot, ready,
-      status: seconds > 0 ? `Respawns in ${cooldown}` : ready ? actor.brain.status : "Waiting to spawn"
+      slot, ready, dead: seconds > 0, respawnIn,
+      status: ready ? actor.brain.status : seconds > 0 ? undefined : "Waiting to spawn"
     };
   });
 }

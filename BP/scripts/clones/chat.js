@@ -7,7 +7,8 @@ import {
   ATTACK_TARGET_RANGE, blockPosition, distanceSquared, entityTargetName, matchesAttackTarget, OVERWORLD, parseOrder, positionKey
 } from "./model";
 import {
-  activateCloneOmnitrix, assignOrder, cloneReport, collectCloneXp, isOwner, orderCloneMorph, replyAsClone, requireCloneAccess, rosterFor
+  activateCloneOmnitrix, assignOrder, cloneReport, collectCloneXp, hasAvailableClone, isOwner,
+  orderCloneMorph, replyAsClone, requireCloneAccess, rosterFor
 } from "./service";
 import { findStructuresSite } from "./terrain";
 
@@ -30,7 +31,7 @@ function answerQuestion(player, slot, question) {
   if (slot !== undefined) {
     const entry = roster[slot - 1];
     if (!entry.ready) {
-      replyFromAvailableClone(player, `Clone ${slot}: ${entry.status}`);
+      replyFromAvailableClone(player, formatCloneStatus(entry));
       return;
     }
     const report = cloneReport(player, slot);
@@ -59,6 +60,12 @@ function answerQuestion(player, slot, question) {
     answer = `Ask one of us by name for that. Try "Clone ${speaker}, ${question.request}?"`;
   }
   replyAsClone(player, speaker, answer);
+}
+
+function formatCloneStatus(clone) {
+  return clone.dead
+    ? `Clone ${clone.slot} is dead. It will respawn in ${clone.respawnIn}.`
+    : `Clone ${clone.slot}: ${clone.status}`;
 }
 
 function replyFromAvailableClone(player, message) {
@@ -108,7 +115,7 @@ function nearbyAttackTargets(player, order) {
     .sort((a, b) => distanceSquared(a.location, player.location) - distanceSquared(b.location, player.location));
 }
 
-async function handle(player, { slot, request }) {
+function handle(player, { slot, request }) {
   if (request === "help" || !request) {
     genericReply(player);
     return;
@@ -116,7 +123,7 @@ async function handle(player, { slot, request }) {
   requireCloneAccess(player, slot);
   if (request === "status") {
     if (slot !== undefined) return answerQuestion(player, slot, { topic: "status", includeXp: true });
-    const statuses = rosterFor(player).map(clone => `Clone ${clone.slot}: ${clone.status}`).join("; ");
+    const statuses = rosterFor(player).map(formatCloneStatus).join("; ");
     replyFromAvailableClone(player, statuses);
     return;
   }
@@ -199,15 +206,23 @@ async function handle(player, { slot, request }) {
 }
 
 function dispatchCloneChat(player, addressed) {
-  return handle(player, addressed).catch(error => {
-    if (player.isValid) replyFromAvailableClone(player, cloneErrorMessage(error));
-  });
+  try {
+    handle(player, addressed);
+  } catch (error) {
+    try {
+      if (player.isValid && hasAvailableClone(player)) {
+        replyFromAvailableClone(player, cloneErrorMessage(error));
+      }
+    } catch (replyError) {
+      console.warn(`[Clones] Could not reply to clone chat: ${String(replyError?.message ?? replyError)}`);
+    }
+  }
 }
 
 function processOwnerChat({ sender, message }) {
-  if (!isOwner(sender)) return;
+  if (!hasAvailableClone(sender)) return;
   const addressed = parseCloneAddress(message);
-  void dispatchCloneChat(sender, addressed ?? { request: "help" });
+  dispatchCloneChat(sender, addressed ?? { request: "help" });
 }
 
 registerSimulatedPlayerChatHandler(processOwnerChat);
