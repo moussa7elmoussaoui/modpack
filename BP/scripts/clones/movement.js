@@ -7,14 +7,18 @@ const SPACE_STEP_TICKS = 6;
 const SPACE_STEP_CLEARANCE = 0.85;
 const SPACE_STEP_MIN_GAIN = 0.08;
 const SPRINT_DISTANCE = 6;
+const WALK_DIRECT_SPEED = 1.02;
+const SPRINT_DIRECT_SPEED = 1.02;
 const NAVIGATION_LEG_DISTANCE = 16;
 const NAVIGATION_REISSUE_TICKS = 40;
 const NAVIGATION_MIN_REISSUE_TICKS = 6;
 const REPATH_TARGET_MOVE = 1.5;
+const REPATH_DIRECT_TARGET_MOVE = 3;
 const REPATH_CLOSE_RANGE = 10;
 const STALL_CHECK_TICKS = 4;
 const STALL_MIN_MOVE = 0.15;
 const ROUTE_STUCK_TICKS = 100;
+const MIN_SPRINT_HOP_SPEED = 0.06;
 const STEP_HOP_COOLDOWN = 6;
 export const SPRINT_JUMP_COOLDOWN = 16;
 
@@ -78,6 +82,18 @@ export function stopActions(player, brain) {
 
 export function setStatus(brain, text) {
   brain.status = text;
+}
+
+function sprintJumpWhileMoving(player, brain) {
+  const now = system.currentTick;
+  if (!player.isOnGround || player.isInWater || !player.isSprinting || brain.nextSprintJumpAt > now) return false;
+  try {
+    const velocity = player.getVelocity();
+    if (Math.hypot(velocity.x, velocity.z) < MIN_SPRINT_HOP_SPEED) return false;
+    return player.jump();
+  } catch {
+    return false;
+  }
 }
 
 function jumpForStepUp(player, brain, destination) {
@@ -147,6 +163,31 @@ function routeIsStalled(player, route, now) {
   return route.stalled === true;
 }
 
+function straightPathIsClear(player, destination) {
+  const start = player.location;
+  const dx = destination.x - start.x;
+  const dy = destination.y - start.y;
+  const dz = destination.z - start.z;
+  if (Math.abs(dy) > 0.5) return false;
+
+  const distance = Math.hypot(dx, dz);
+  const steps = Math.max(1, Math.ceil(distance / 0.5));
+  const sideX = distance ? -dz / distance * 0.3 : 0;
+  const sideZ = distance ? dx / distance * 0.3 : 0;
+  for (let step = 1; step <= steps; step++) {
+    const progress = step / steps;
+    for (const side of [-1, 0, 1]) {
+      const feet = blockPosition({
+        x: start.x + dx * progress + sideX * side,
+        y: start.y + dy * progress,
+        z: start.z + dz * progress + sideZ * side
+      });
+      if (!safeFeet(player.dimension, feet)) return false;
+    }
+  }
+  return true;
+}
+
 function navigationLeg(player, destination, maxDistance = NAVIGATION_LEG_DISTANCE) {
   const start = player.location;
   const dx = destination.x - start.x;
@@ -202,6 +243,9 @@ export function reach(player, brain, position, radius = 0.9) {
   if (!route.waypoint || distanceSquared(player.location, route.waypoint) <= 2.5 ** 2) {
     route.waypoint = navigationLeg(player, position);
     route.issued = -Infinity;
+    route.direct = false;
+    route.straight = undefined;
+    route.stallMark = undefined;
   }
   if (player.isInWater && typeof player.swim === "function") {
     if (now - route.issued < NAVIGATION_REISSUE_TICKS) return "moving";
@@ -217,6 +261,28 @@ export function reach(player, brain, position, radius = 0.9) {
     }
   }
   if (!player.isOnGround) return "moving";
+  if (route.direct) {
+    if (!routeIsStalled(player, route, now)) {
+      if (sprinting) sprintJumpWhileMoving(player, brain);
+      return "moving";
+    }
+    route.direct = false;
+    route.straight = false;
+    route.issued = -Infinity;
+  }
+  if (route.straight === undefined) route.straight = straightPathIsClear(player, route.waypoint);
+  if (route.straight && now - route.issued >= NAVIGATION_REISSUE_TICKS) {
+    try {
+      player.moveToLocation(route.waypoint, { speed: sprinting ? SPRINT_DIRECT_SPEED : WALK_DIRECT_SPEED });
+      route.direct = true;
+      route.issued = now;
+      route.stallMark = undefined;
+      if (sprinting) sprintJumpWhileMoving(player, brain);
+      return "moving";
+    } catch {
+      route.straight = false;
+    }
+  }
   if (now - route.issued >= NAVIGATION_REISSUE_TICKS) {
     let result = startLocationNavigation(player, route.waypoint);
     if (!result.started && result.noPath) {
@@ -241,11 +307,11 @@ export function reach(player, brain, position, radius = 0.9) {
     }
     route.issued = now;
   }
-  if (sprinting) jumpForStepUp(player, brain, route.waypoint);
+  if (sprinting && !sprintJumpWhileMoving(player, brain)) jumpForStepUp(player, brain, route.waypoint);
   return "moving";
 }
 
-export function followEntity(player, brain, target, radius = 2, sprintDistance = SPRINT_DISTANCE) {
+export function followEntity(player, brain, target, radius = 2, sprintDistance = SPRINT_DISTANCE, directMovement = false) {
   if (!target?.isValid || target.dimension.id !== player.dimension.id) return "blocked";
   const distance = distanceSquared(player.location, target.location);
   if (distance <= radius ** 2) {
@@ -273,13 +339,41 @@ export function followEntity(player, brain, target, radius = 2, sprintDistance =
     }
   }
   if (!player.isOnGround) return "moving";
+  const repathDistance = directMovement ? REPATH_DIRECT_TARGET_MOVE : REPATH_TARGET_MOVE;
   const targetMoved = !route.targetAt ||
-    distanceSquared(route.targetAt, target.location) >= REPATH_TARGET_MOVE ** 2;
+    distanceSquared(route.targetAt, target.location) >= repathDistance ** 2;
+  const sinceIssue = now - route.issued;
+  const checkStall = sinceIssue >= NAVIGATION_MIN_REISSUE_TICKS &&
+    (directMovement && route.direct || distance <= REPATH_CLOSE_RANGE ** 2);
+  const stalled = checkStall && routeIsStalled(player, route, now);
   const earlyRepath = distance <= REPATH_CLOSE_RANGE ** 2 &&
-    now - route.issued >= NAVIGATION_MIN_REISSUE_TICKS &&
-    (targetMoved || routeIsStalled(player, route, now));
-  if (now - route.issued >= NAVIGATION_REISSUE_TICKS || earlyRepath) {
+    sinceIssue >= NAVIGATION_MIN_REISSUE_TICKS && (targetMoved || stalled);
+  const directAtGoal = directMovement && route.direct && route.waypoint &&
+    distanceSquared(player.location, route.waypoint) <= 0.75 ** 2;
+  const directStalled = directMovement && route.direct && stalled && !directAtGoal;
+  const directNeedsUpdate = directAtGoal && distance > radius ** 2;
+  if (directStalled) {
+    route.direct = false;
+    route.straight = false;
+  }
+  if (sinceIssue >= NAVIGATION_REISSUE_TICKS || earlyRepath || directStalled || directNeedsUpdate) {
     route.targetAt = { ...target.location };
+    if (directMovement && !directStalled) {
+      const directGoal = positionBeside(player, target.location, Math.max(0.5, radius - 0.8));
+      if (straightPathIsClear(player, directGoal)) {
+        try {
+          player.moveToLocation(directGoal, { speed: sprinting ? SPRINT_DIRECT_SPEED : WALK_DIRECT_SPEED });
+          route.waypoint = directGoal;
+          route.direct = true;
+          route.issued = now;
+          route.stallMark = undefined;
+          if (sprinting) sprintJumpWhileMoving(player, brain);
+          return "moving";
+        } catch {
+        }
+      }
+      route.direct = false;
+    }
     let result;
     try {
       result = player.navigateToEntity(target, 1);
@@ -310,12 +404,12 @@ export function followEntity(player, brain, target, radius = 2, sprintDistance =
     }
     route.issued = now;
   }
-  if (sprinting) jumpForStepUp(player, brain, target.location);
+  if (sprinting && !sprintJumpWhileMoving(player, brain)) jumpForStepUp(player, brain, target.location);
   return "moving";
 }
 
-export function pursueTarget(player, brain, target) {
-  return followEntity(player, brain, target, 1.5, 3.5);
+export function pursueTarget(player, brain, target, radius = 1.5) {
+  return followEntity(player, brain, target, radius, 3.5, true);
 }
 
 export function makeSpace(player, brain, owner) {

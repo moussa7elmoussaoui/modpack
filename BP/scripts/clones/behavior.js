@@ -35,7 +35,7 @@ export function runCloneTurn(player, owner, order, brain, context) {
   if (order.kind === "follow" || order.kind === "defend") {
     setStatus(brain, order.kind === "follow" ? "Following" : "Guarding you");
     if (distanceSquared(player.location, owner.location) > 8 ** 2) {
-      if (followEntity(player, brain, owner, 6) === "blocked") {
+      if (followEntity(player, brain, owner, 6, 6, true) === "blocked") {
         return { problem: "Can't find a path back to you" };
       }
       return {};
@@ -54,7 +54,7 @@ export function runCloneTurn(player, owner, order, brain, context) {
       if (movement === "blocked") return { problem: "Can't reach a clear spot beside you" };
       atFollowSpot = movement === "arrived";
     } else if (distanceSquared(player.location, location) > 4 ** 2) {
-      if (followEntity(player, brain, owner, 4) === "blocked") {
+      if (followEntity(player, brain, owner, 4, 6, true) === "blocked") {
         return { problem: "Can't find a path back to you" };
       }
     } else {
