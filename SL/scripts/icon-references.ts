@@ -3,11 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { PNG } from 'pngjs';
 import { composeIcon, type IconTemplates } from '../src/lib/pixels';
-import type { Calibration, Geometry } from './template';
-import { bakeTemplate } from './template';
 
 export type Model = 'wide' | 'slim';
-export type Calibrations = Record<Model, Calibration>;
 export interface Reference {
   key: string;
   model: Model;
@@ -22,11 +19,6 @@ export interface Metrics {
   pixelError: number;
 }
 export interface Measurement extends Metrics { key: string; fingerprint: string }
-
-export const fittingKeys = new Set([
-  'wide/steve', 'wide/dark7mc', 'wide/dream', 'wide/chandler', 'wide/stampy',
-  'slim/alex', 'slim/s001', 'slim/grian', 'slim/s047', 'slim/s129'
-]);
 
 export async function readReferences(): Promise<Reference[]> {
   const references: Reference[] = [];
@@ -45,20 +37,7 @@ export async function readReferences(): Promise<Reference[]> {
   return references;
 }
 
-export async function readModels(): Promise<Record<Model, Geometry>> {
-  const data = JSON.parse(await readFile(new URL('../../RP/models/entity/player.morph.geo.json', import.meta.url), 'utf8'));
-  const geometries = data['minecraft:geometry'] as (Geometry & { description: { identifier: string } })[];
-  const wide = geometries.find(model => model.description.identifier === 'geometry.morph.player');
-  const slim = geometries.find(model => model.description.identifier === 'geometry.morph.player.slim');
-  if (!wide || !slim) throw new Error('The wide and slim morph player geometries are required.');
-  return { wide, slim };
-}
-
-export function makeTemplates(models: Record<Model, Geometry>, calibrations: Calibrations): IconTemplates {
-  return { version: 1, wide: bakeTemplate(models.wide, calibrations.wide), slim: bakeTemplate(models.slim, calibrations.slim) };
-}
-
-export function measurePixels(actual: Uint8Array | Uint8ClampedArray, expected: Uint8Array): Metrics {
+function measurePixels(actual: Uint8Array | Uint8ClampedArray, expected: Uint8Array): Metrics {
   if (actual.length !== expected.length) throw new Error('Icon dimensions differ.');
   let union = 0, intersection = 0, exact = 0, pixelError = 0;
   for (let offset = 0; offset < actual.length; offset += 4) {
@@ -80,13 +59,6 @@ export function measurePixels(actual: Uint8Array | Uint8ClampedArray, expected: 
 export function measureReferences(references: Reference[], templates: IconTemplates): Measurement[] {
   return references.map(reference => ({ key: reference.key, fingerprint: reference.fingerprint,
     ...measurePixels(composeIcon(templates[reference.model], reference.skin.data, reference.skin.width), reference.expected.data) }));
-}
-
-export function summarize(measurements: Measurement[]) {
-  return { count: measurements.length,
-    meanExactVisiblePixelFraction: measurements.reduce((sum, row) => sum + row.exactVisiblePixelFraction, 0) / measurements.length,
-    meanSilhouetteOverlap: measurements.reduce((sum, row) => sum + row.silhouetteOverlap, 0) / measurements.length,
-    totalPixelError: measurements.reduce((sum, row) => sum + row.pixelError, 0) };
 }
 
 /** Require pixel agreement, silhouette overlap and color/alpha error to stay as good for every icon. */

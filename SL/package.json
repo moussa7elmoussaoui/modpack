@@ -9,10 +9,7 @@
     "dev": "npm run prepare:assets && vite --host 127.0.0.1",
     "build": "npm run prepare:assets && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "npm run prepare:assets && tsx --test tests/*.test.ts",
-    "calibrate:icons": "tsx scripts/calibrate-icons.ts",
-    "check:icons": "npm run prepare:assets && tsx scripts/check-icons.ts",
-    "example": "npm run prepare:assets && tsx scripts/example-addon.ts"
+    "test": "npm run prepare:assets && tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "fast-png": "^8.0.0",

@@ -1,19 +1,16 @@
-import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { zipSync } from 'fflate';
 import { PNG } from 'pngjs';
 import { bakeTemplate, type Geometry } from './template';
-import { composeIcon } from '../src/lib/pixels';
-import { encodePngRgba } from '../src/lib/png';
 import { composeSkinFace, enlargeSkinFace } from '../src/lib/faces';
 import { readReservedPlayerNames } from '../src/lib/name-policy';
 
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = path.resolve(app, '..');
 const output = path.join(app, 'public/assets');
-await mkdir(path.join(output, 'examples'), { recursive: true });
 const files: Record<string, Uint8Array> = {};
 async function collect(directory: string) {
   for (const entry of (await readdir(path.join(base, directory), { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -40,11 +37,4 @@ const brandFace = enlargeSkinFace(composeSkinFace(brandSkin.data, brandSkin.widt
 const brandIcon = new PNG({ width: 128, height: 128 });
 brandIcon.data = Buffer.from(brandFace.pixels);
 await writeFile(path.join(output, 'brand-face.png'), PNG.sync.write(brandIcon));
-for (const [model, name] of [['wide', 'steve'], ['slim', 'alex']] as const) {
-  const bytes = files[`RP/textures/entity/player/${model}/${name}.png`];
-  await writeFile(path.join(output, `examples/${model}.png`), bytes);
-  const skin = PNG.sync.read(Buffer.from(bytes));
-  const icon = composeIcon(templates[model], skin.data, skin.width);
-  await writeFile(path.join(output, `examples/${model}-icon.png`), encodePngRgba(128, 128, icon));
-}
 console.log(`SkinLink assets ready: ${Object.keys(files).length} addon files, ${skinCount} bundled skins, two fixed icon templates.`);
