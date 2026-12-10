@@ -6,11 +6,34 @@
       "states": {
         "idle": {
           "on_entry": [
-            "variable.omnitrix_holding_visible = 0.0;"
+            "variable.omnitrix_holding_visible = 0.0;",
+            "variable.omnitrix_from_offhand = 0.0;"
           ],
           "transitions": [
             {
               "raising": "query.equipped_item_any_tag('slot.weapon.mainhand', 'dark7mc:omnitrix_worn')"
+            },
+            {
+              "offhand_visible": "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn')"
+            }
+          ]
+        },
+        "offhand_visible": {
+          "on_entry": [
+            "variable.omnitrix_holding_visible = 1.0;",
+            "variable.omnitrix_from_offhand = 1.0;"
+          ],
+          "animations": [
+            {
+              "omnitrix_fp_offhand": "variable.is_first_person"
+            }
+          ],
+          "transitions": [
+            {
+              "raising": "query.equipped_item_any_tag('slot.weapon.mainhand', 'dark7mc:omnitrix_worn')"
+            },
+            {
+              "idle": "!query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn')"
             }
           ]
         },
@@ -51,7 +74,10 @@
               "raising": "(query.life_time - variable.omnitrix_lower_enter_time > 0.6) && query.equipped_item_any_tag('slot.weapon.mainhand', 'dark7mc:omnitrix_worn')"
             },
             {
-              "idle": "query.life_time - variable.omnitrix_lower_enter_time > 0.6"
+              "offhand_visible": "(query.life_time - variable.omnitrix_lower_enter_time > 0.6) && query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn')"
+            },
+            {
+              "idle": "(query.life_time - variable.omnitrix_lower_enter_time > 0.6) && !query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn')"
             }
           ]
         }

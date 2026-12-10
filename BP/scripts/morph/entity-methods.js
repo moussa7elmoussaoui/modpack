@@ -1,4 +1,4 @@
-import { Entity, EntityComponentTypes, Player, system, world } from "@minecraft/server";
+import { Entity, EntityComponentTypes, EquipmentSlot, Player, system, world } from "@minecraft/server";
 import { Morph } from "./class";
 import { evaluateCondition } from "./condition-evaluator";
 import morphs, { getMorphEntityType, setMorphEntityType } from "../data/morphs";
@@ -11,6 +11,9 @@ const PLAYER_MORPH_NAME_PROPERTY = "dark7mc:player_morph_name";
 const MORPH_WEARS_OMNITRIX_PROPERTY = "dark7mc:morph_wears_omnitrix";
 
 export function playerHasWornOmnitrix(player) {
+  const offhandItem = player.getComponent(EntityComponentTypes.Equippable)?.getEquipment(EquipmentSlot.Offhand);
+  if (isOwnedOmnitrix(offhandItem, player)) return true;
+
   const inventory = player.getComponent("minecraft:inventory")?.container;
   if (inventory === undefined) return false;
 

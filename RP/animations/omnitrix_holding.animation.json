@@ -65,6 +65,7 @@
       }
     },
     "animation.player.omnitrix_lower": {
+      "loop": "hold_on_last_frame",
       "override_previous_animation": true,
       "animation_length": 0.5,
       "bones": {
@@ -133,16 +134,16 @@
       "bones": {
         "leftarm": {
           "rotation": {
-            "0.0": [95.0, -45.0, -115.0],
-            "0.05": [74.4278, -7.1139, -89.2765],
-            "0.1": [59.484, 20.4067, -70.5909],
-            "0.15": [49.3531, 39.0639, -57.9232],
-            "0.2": [43.2193, 50.36, -50.2536],
-            "0.25": [40.2671, 55.7969, -46.5621],
-            "0.29": [39.648, 56.937, -45.788],
-            "0.35": [40.6444, 55.1021, -47.0338],
-            "0.4": [42.3426, 51.9746, -49.1573],
-            "0.45": [43.9597, 48.9965, -51.1793],
+            "0.0": [95.0, "variable.omnitrix_from_offhand ? 45.0 : -45.0", -115.0],
+            "0.05": [74.4278, "variable.omnitrix_from_offhand ? math.lerp(45.0, 47.67, 0.1) : -7.1139", -89.2765],
+            "0.1": [59.484, "variable.omnitrix_from_offhand ? math.lerp(45.0, 47.67, 0.2) : 20.4067", -70.5909],
+            "0.15": [49.3531, "variable.omnitrix_from_offhand ? math.lerp(45.0, 47.67, 0.3) : 39.0639", -57.9232],
+            "0.2": [43.2193, "variable.omnitrix_from_offhand ? math.lerp(45.0, 47.67, 0.4) : 50.36", -50.2536],
+            "0.25": [40.2671, "variable.omnitrix_from_offhand ? math.lerp(45.0, 47.67, 0.5) : 55.7969", -46.5621],
+            "0.29": [39.648, "variable.omnitrix_from_offhand ? math.lerp(45.0, 47.67, 0.58) : 56.937", -45.788],
+            "0.35": [40.6444, "variable.omnitrix_from_offhand ? math.lerp(45.0, 47.67, 0.7) : 55.1021", -47.0338],
+            "0.4": [42.3426, "variable.omnitrix_from_offhand ? math.lerp(45.0, 47.67, 0.8) : 51.9746", -49.1573],
+            "0.45": [43.9597, "variable.omnitrix_from_offhand ? math.lerp(45.0, 47.67, 0.9) : 48.9965", -51.1793],
             "0.5": [44.68, 47.67, -52.08]
           },
           "position": {
@@ -190,22 +191,23 @@
       }
     },
     "animation.player.first_person.omnitrix_lower": {
+      "loop": "hold_on_last_frame",
       "override_previous_animation": true,
       "animation_length": 0.5,
       "bones": {
         "leftarm": {
           "rotation": {
             "0.0": [44.68, 47.67, -52.08],
-            "0.05": [43.9597, 48.9965, -51.1793],
-            "0.1": [42.3426, 51.9746, -49.1573],
-            "0.15": [40.6444, 55.1021, -47.0338],
-            "0.21": [39.648, 56.937, -45.788],
-            "0.25": [40.2671, 55.7969, -46.5621],
-            "0.3": [43.2193, 50.36, -50.2536],
-            "0.35": [49.3531, 39.0639, -57.9232],
-            "0.4": [59.484, 20.4067, -70.5909],
-            "0.45": [74.4278, -7.1139, -89.2765],
-            "0.5": [95.0, -45.0, -115.0]
+            "0.05": [43.9597, "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn') ? math.lerp(47.67, 45.0, 0.1) : 48.9965", -51.1793],
+            "0.1": [42.3426, "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn') ? math.lerp(47.67, 45.0, 0.2) : 51.9746", -49.1573],
+            "0.15": [40.6444, "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn') ? math.lerp(47.67, 45.0, 0.3) : 55.1021", -47.0338],
+            "0.21": [39.648, "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn') ? math.lerp(47.67, 45.0, 0.42) : 56.937", -45.788],
+            "0.25": [40.2671, "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn') ? math.lerp(47.67, 45.0, 0.5) : 55.7969", -46.5621],
+            "0.3": [43.2193, "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn') ? math.lerp(47.67, 45.0, 0.6) : 50.36", -50.2536],
+            "0.35": [49.3531, "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn') ? math.lerp(47.67, 45.0, 0.7) : 39.0639", -57.9232],
+            "0.4": [59.484, "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn') ? math.lerp(47.67, 45.0, 0.8) : 20.4067", -70.5909],
+            "0.45": [74.4278, "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn') ? math.lerp(47.67, 45.0, 0.9) : -7.1139", -89.2765],
+            "0.5": [95.0, "query.equipped_item_any_tag('slot.weapon.offhand', 'dark7mc:omnitrix_worn') ? math.lerp(47.67, 45.0, 1.0) : -45.0", -115.0]
           },
           "position": {
             "0.0": [-18.15, 0.75, 9.62],
@@ -248,6 +250,16 @@
             "0.45": [11.4967, -7.6779, 10.0744],
             "0.5": [13.5, -10.0, 12.0]
           }
+        }
+      }
+    },
+    "animation.player.first_person.omnitrix_offhand": {
+      "loop": true,
+      "override_previous_animation": true,
+      "bones": {
+        "leftarm": {
+          "rotation": [95.0, 45.0, -115.0],
+          "position": [-13.5, -10.0, 12.0]
         }
       }
     }

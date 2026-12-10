@@ -38,6 +38,7 @@ const OMNITRIX_SOUNDS = Object.freeze({
 });
 
 const OMNITRIX_WORN_MESSAGE = feedback("morph.omnitrix_worn");
+const lastOmnitrixUseTicks = new Map();
 
 const SPECIAL_MORPH_CONFIGS = Object.freeze({
   "DARK7MC": Object.freeze({
@@ -68,6 +69,16 @@ function findActiveOmnitrix(player) {
   }
 }
 
+function findActiveOmnitrixSlot(player) {
+  const offhandSlot = player.getComponent(EntityComponentTypes.Equippable)?.getEquipmentSlot(EquipmentSlot.Offhand);
+  if (isOwnedOmnitrix(offhandSlot?.getItem(), player)) return offhandSlot;
+
+  const activeOmnitrix = findActiveOmnitrix(player);
+  return activeOmnitrix === undefined
+    ? undefined
+    : activeOmnitrix.inventory.getSlot(activeOmnitrix.slot);
+}
+
 export function removeMorphFromActiveOmnitrix(player, morph) {
   const activeOmnitrix = findActiveOmnitrix(player);
   if (activeOmnitrix === undefined || !activeOmnitrix.itemStack.hasMorph(morph)) return false;
@@ -85,6 +96,7 @@ function clearOffhandForWornOmnitrix(player) {
   const equippable = player.getComponent(EntityComponentTypes.Equippable);
   const offhandItem = equippable?.getEquipment(EquipmentSlot.Offhand);
   if (offhandItem === undefined) return;
+  if (isOwnedOmnitrix(offhandItem, player)) return;
 
   equippable.setEquipment(EquipmentSlot.Offhand, undefined);
 
@@ -147,23 +159,30 @@ function updateHoldingAnimationOffhandLock(player, isHoldingWornOmnitrix) {
   holdingAnimationStates.delete(player.id);
 }
 
+function synchronizeOmnitrixSlot(player, slot, shouldHideItem) {
+  const itemStack = slot.getItem();
+  if (!isActiveOmnitrix(itemStack)) return;
+
+  const isOwner = isOwnedOmnitrix(itemStack, player);
+  const targetItemId = shouldHideItem && isOwner ? WORN_ITEM_ID : namespacedId;
+  const targetLockMode = isOwner ? ItemLockMode.inventory : ItemLockMode.none;
+  if (itemStack.typeId === targetItemId && itemStack.lockMode === targetLockMode) return;
+
+  const updatedItemStack = itemStack.typeId === targetItemId
+    ? itemStack
+    : renameItemTypeId(itemStack, targetItemId);
+  updatedItemStack.lockMode = targetLockMode;
+  slot.setItem(updatedItemStack);
+}
+
 function synchronizeOmnitrixItems(player, shouldHideItem) {
   const inventory = player.getComponent("minecraft:inventory").container;
   for (let slot = 0; slot < inventory.size; slot++) {
-    const itemStack = inventory.getItem(slot);
-    if (!isActiveOmnitrix(itemStack)) continue;
-
-    const isOwner = isOwnedOmnitrix(itemStack, player);
-    const targetItemId = shouldHideItem && isOwner ? WORN_ITEM_ID : namespacedId;
-    const targetLockMode = isOwner ? ItemLockMode.inventory : ItemLockMode.none;
-    if (itemStack.typeId === targetItemId && itemStack.lockMode === targetLockMode) continue;
-
-    const updatedItemStack = itemStack.typeId === targetItemId
-      ? itemStack
-      : renameItemTypeId(itemStack, targetItemId);
-    updatedItemStack.lockMode = targetLockMode;
-    inventory.setItem(slot, updatedItemStack);
+    synchronizeOmnitrixSlot(player, inventory.getSlot(slot), shouldHideItem);
   }
+
+  const offhandSlot = player.getComponent(EntityComponentTypes.Equippable)?.getEquipmentSlot(EquipmentSlot.Offhand);
+  if (offhandSlot !== undefined) synchronizeOmnitrixSlot(player, offhandSlot, shouldHideItem);
 }
 
 function setOmnitrixState(player, state) {
@@ -174,7 +193,8 @@ function isOmnitrixVisible(player) {
   return player.getProperty("dark7mc:morph_omnitrix") === true;
 }
 
-function bindOmnitrix(player, slot, itemStack) {
+function bindOmnitrix(player, slot, itemStack, handSlot, equippable) {
+  if (handSlot === "Offhand" && equippable === undefined) return false;
   if (hasWornOmnitrix(player)) return false;
 
   initializeOmnitrix(itemStack, player);
@@ -184,8 +204,13 @@ function bindOmnitrix(player, slot, itemStack) {
   itemStack.lockMode = ItemLockMode.inventory;
   itemStack.keepOnDeath = true;
 
-  const inventory = player.getComponent("minecraft:inventory").container;
-  inventory.setItem(slot, renameItemTypeId(itemStack, WORN_ITEM_ID));
+  const wornItemStack = renameItemTypeId(itemStack, WORN_ITEM_ID);
+  if (handSlot === "Offhand") {
+    if (!equippable.setEquipment(EquipmentSlot.Offhand, wornItemStack)) return false;
+  } else {
+    const inventory = player.getComponent("minecraft:inventory").container;
+    inventory.setItem(slot, wornItemStack);
+  }
   setOmnitrixState(player, STATES.closed);
   return true;
 }
@@ -306,16 +331,27 @@ export function requestSimulatedPlayerMorph(player, morphId) {
 
 export default { id: IDENTIFIER };
 
-export function handleOmnitrixUse({ source }) {
+export function handleOmnitrixUse({ source, handSlot }) {
   if (!(source instanceof Player)) return;
 
   const inventory = source.getComponent("minecraft:inventory").container;
   const slot = source.selectedSlotIndex;
-  const itemStack = inventory.getItem(slot);
+  const mainhandItem = inventory.getItem(slot);
+  const equippable = source.getComponent(EntityComponentTypes.Equippable);
+  const offhandItem = equippable?.getEquipment(EquipmentSlot.Offhand);
+  if (handSlot === "Offhand" && mainhandItem?.hasComponent(namespacedId)) return;
+  const currentTick = system.currentTick;
+  if (lastOmnitrixUseTicks.get(source.id) === currentTick) return;
+  lastOmnitrixUseTicks.set(source.id, currentTick);
+  const usedHandSlot = (handSlot === "Offhand" ||
+    (handSlot === undefined && !mainhandItem?.hasComponent(namespacedId) && offhandItem?.hasComponent(namespacedId)))
+    ? "Offhand"
+    : "Mainhand";
+  const itemStack = usedHandSlot === "Offhand" ? offhandItem : mainhandItem;
   if (!itemStack?.hasComponent(namespacedId)) return;
 
   if (!isActiveOmnitrix(itemStack)) {
-    if (!bindOmnitrix(source, slot, itemStack)) source.sendMessage(OMNITRIX_WORN_MESSAGE);
+    if (!bindOmnitrix(source, slot, itemStack, usedHandSlot, equippable)) source.sendMessage(OMNITRIX_WORN_MESSAGE);
     return;
   }
 
@@ -332,15 +368,15 @@ export function handleOmnitrixUse({ source }) {
   }
 
   openOmnitrixMenu(source, () => {
-    const activeOmnitrix = findActiveOmnitrix(source);
-    if (activeOmnitrix === undefined) {
+    const itemSlot = findActiveOmnitrixSlot(source);
+    if (itemSlot === undefined) {
       closeOmnitrixMenu(source);
       return;
     }
 
     showMorphMenu(
       source,
-      activeOmnitrix.inventory.getSlot(activeOmnitrix.slot),
+      itemSlot,
       {
         close: () => closeOmnitrixMenu(source),
         isWorn: () => hasWornOmnitrix(source),
@@ -364,6 +400,7 @@ world.afterEvents.playerSpawn.subscribe(({ player }) => {
 });
 
 world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+  lastOmnitrixUseTicks.delete(playerId);
   holdingAnimationStates.delete(playerId);
   const idleSound = idleSoundInstances.get(playerId);
   if (idleSound === undefined) return;
@@ -415,10 +452,10 @@ system.runInterval(() => {
 });
 
 function unlockSpecialMorph(player, config) {
-  const activeOmnitrix = findActiveOmnitrix(player);
-  if (activeOmnitrix === undefined) return false;
+  const itemSlot = findActiveOmnitrixSlot(player);
+  const itemStack = itemSlot?.getItem();
+  if (itemStack === undefined) return false;
 
-  const { inventory, slot, itemStack } = activeOmnitrix;
   const morph = new Morph(config.entityType);
   if (itemStack.hasMorph(morph)) return false;
 
@@ -428,7 +465,7 @@ function unlockSpecialMorph(player, config) {
     itemStack.setDynamicProperty(config.unlockNotifiedProperty, true);
     shouldNotify = true;
   }
-  inventory.setItem(slot, itemStack);
+  itemSlot.setItem(itemStack);
   return shouldNotify;
 }
 
@@ -496,8 +533,8 @@ function isSecretMorphOwner(player, config) {
 }
 
 function hasOmnitrixWithoutMorph(player, config) {
-  const activeOmnitrix = findActiveOmnitrix(player);
-  return activeOmnitrix !== undefined && !activeOmnitrix.itemStack.hasMorph(new Morph(config.entityType));
+  const itemStack = findActiveOmnitrixSlot(player)?.getItem();
+  return itemStack !== undefined && !itemStack.hasMorph(new Morph(config.entityType));
 }
 
 function giveKilledMobMorphToPlayer(player, deadEntity, morph) {
