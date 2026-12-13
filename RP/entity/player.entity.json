@@ -1504,10 +1504,10 @@
             "night_fury_tail_steer": "variable.is_third_person && query.property('dark7mc:modded_morph_id') == 1 && !query.is_sleeping && !(query.is_on_ground && query.is_sneaking && query.ground_speed < 0.1)"
           },
           {
-            "night_fury_flap_sound": "variable.is_third_person && !query.is_in_ui && query.property('dark7mc:modded_morph_id') == 1 && !query.is_on_ground && !(query.is_sprinting && query.ground_speed >= 10.0 && query.vertical_speed <= 0.1)"
+            "night_fury_flap_sound": "variable.is_third_person && !query.is_in_ui && query.property('dark7mc:modded_morph_id') == 1 && variable.is_wingbeat_active > 0.0"
           },
           {
-            "night_fury_quiet_flap_sound": "variable.is_first_person && !query.is_in_ui && query.property('dark7mc:modded_morph_id') == 1 && !query.is_on_ground && !(query.is_sprinting && query.ground_speed >= 10.0 && query.vertical_speed <= 0.1)"
+            "night_fury_quiet_flap_sound": "variable.is_first_person && !query.is_in_ui && query.property('dark7mc:modded_morph_id') == 1 && variable.is_wingbeat_active > 0.0"
           },
           {
             "fox_setup": "variable.is_third_person && (query.property('dark7mc:modded_morph_id') == 0 && query.property('dark7mc:vanilla_morph_id') == 12)"

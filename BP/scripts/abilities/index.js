@@ -1,6 +1,7 @@
 import "./health-percentage";
 import "./fly";
 import "./vanilla-flight";
+import "./morphs/dark7mc/night-fury-flight-state";
 import "./morphs/dark7mc/night-fury-wake";
 import "./morphs/minecraft/creaking";
 import "./morphs/minecraft/creeper";

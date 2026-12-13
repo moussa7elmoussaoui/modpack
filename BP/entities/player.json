@@ -19,6 +19,12 @@
                     "default": 0,
                     "client_sync": true
                 },
+                "dark7mc:night_fury_flight_state": {
+                    "type": "int",
+                    "range": [0, 4],
+                    "default": 0,
+                    "client_sync": true
+                },
                 "dark7mc:color": {
                     "type": "int",
                     "range": [
