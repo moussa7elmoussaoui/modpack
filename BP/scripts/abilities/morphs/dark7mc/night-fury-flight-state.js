@@ -82,7 +82,6 @@ function getNextNightFuryFlightState(currentState, horizontalSpeedSq, verticalSp
     && horizontalSpeedSq < HOVER_MAX_SPEED_SQ
     && verticalSpeed > HOVER_MIN_VERTICAL_SPEED;
 
-  if (currentState === FLIGHT_STATE.HOVERING && nearGround) return FLIGHT_STATE.FLYING;
   if (canHover) return FLIGHT_STATE.HOVERING;
 
   const isFast = horizontalSpeedSq >= GLIDE_DIVE_MIN_SPEED_SQ;
