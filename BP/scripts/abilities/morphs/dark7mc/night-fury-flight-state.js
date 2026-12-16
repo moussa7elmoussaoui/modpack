@@ -18,6 +18,7 @@ const MAX_GROUND_PROBE_RADIUS = 4.0;
 const TICKS_PER_SECOND = 20;
 const HOVER_MAX_HORIZONTAL_SPEED = 4.0;
 const GLIDE_DIVE_MIN_HORIZONTAL_SPEED = 16.0;
+const HOVER_MIN_VERTICAL_SPEED = -1.0;
 const DIVE_ENTER_MAX_VERTICAL_SPEED = -1.0;
 const GLIDE_ENTER_MAX_VERTICAL_SPEED = 1.0;
 const HOVER_EXIT_BLEND_TICKS = 0.2 * TICKS_PER_SECOND;
@@ -78,7 +79,8 @@ function getNightFuryFlightState(player) {
 
 function getNextNightFuryFlightState(currentState, horizontalSpeedSq, verticalSpeed, nearGround) {
   const canHover = !nearGround
-    && horizontalSpeedSq < HOVER_MAX_SPEED_SQ;
+    && horizontalSpeedSq < HOVER_MAX_SPEED_SQ
+    && verticalSpeed > HOVER_MIN_VERTICAL_SPEED;
 
   if (currentState === FLIGHT_STATE.HOVERING && nearGround) return FLIGHT_STATE.FLYING;
   if (canHover) return FLIGHT_STATE.HOVERING;
