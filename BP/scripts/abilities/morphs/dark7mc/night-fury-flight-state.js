@@ -17,7 +17,8 @@ const GROUND_RAY_START_OFFSET = 0.1;
 const MAX_GROUND_PROBE_RADIUS = 4.0;
 const TICKS_PER_SECOND = 20;
 const HOVER_MAX_HORIZONTAL_SPEED = 4.0;
-const GLIDE_DIVE_MIN_HORIZONTAL_SPEED = 16.0;
+const DIVE_MIN_HORIZONTAL_SPEED = 14.0;
+const GLIDE_MIN_HORIZONTAL_SPEED = 16.0;
 const HOVER_MIN_VERTICAL_SPEED = -0.1;
 const DIVE_ENTER_MAX_VERTICAL_SPEED = -1.0;
 const GLIDE_ENTER_MAX_VERTICAL_SPEED = 0.1;
@@ -31,7 +32,8 @@ const MAX_HORIZONTAL_LOOKAHEAD_BLOCKS = 6;
 
 const TICKS_PER_SECOND_SQ = TICKS_PER_SECOND ** 2;
 const HOVER_MAX_SPEED_SQ = HOVER_MAX_HORIZONTAL_SPEED ** 2;
-const GLIDE_DIVE_MIN_SPEED_SQ = GLIDE_DIVE_MIN_HORIZONTAL_SPEED ** 2;
+const DIVE_MIN_SPEED_SQ = DIVE_MIN_HORIZONTAL_SPEED ** 2;
+const GLIDE_MIN_SPEED_SQ = GLIDE_MIN_HORIZONTAL_SPEED ** 2;
 
 const flightStates = new Map();
 
@@ -81,10 +83,11 @@ function getNextNightFuryFlightState(currentState, horizontalSpeedSq, verticalSp
   const canHover = !nearGround
     && horizontalSpeedSq < HOVER_MAX_SPEED_SQ
     && verticalSpeed > HOVER_MIN_VERTICAL_SPEED;
-  const isFast = horizontalSpeedSq >= GLIDE_DIVE_MIN_SPEED_SQ;
   const absVerticalSpeed = Math.abs(verticalSpeed);
-  const canDive = isFast && verticalSpeed < DIVE_ENTER_MAX_VERTICAL_SPEED;
-  const canGlide = isFast && absVerticalSpeed <= GLIDE_ENTER_MAX_VERTICAL_SPEED;
+  const canDive = horizontalSpeedSq >= DIVE_MIN_SPEED_SQ
+    && verticalSpeed < DIVE_ENTER_MAX_VERTICAL_SPEED;
+  const canGlide = horizontalSpeedSq >= GLIDE_MIN_SPEED_SQ
+    && absVerticalSpeed <= GLIDE_ENTER_MAX_VERTICAL_SPEED;
 
   if (currentState === FLIGHT_STATE.GLIDING) {
     if (canDive) return FLIGHT_STATE.DIVING;
