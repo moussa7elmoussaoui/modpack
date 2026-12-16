@@ -81,9 +81,6 @@ function getNextNightFuryFlightState(currentState, horizontalSpeedSq, verticalSp
   const canHover = !nearGround
     && horizontalSpeedSq < HOVER_MAX_SPEED_SQ
     && verticalSpeed > HOVER_MIN_VERTICAL_SPEED;
-
-  if (canHover) return FLIGHT_STATE.HOVERING;
-
   const isFast = horizontalSpeedSq >= GLIDE_DIVE_MIN_SPEED_SQ;
   const absVerticalSpeed = Math.abs(verticalSpeed);
   const canDive = isFast && verticalSpeed < DIVE_ENTER_MAX_VERTICAL_SPEED;
@@ -92,17 +89,15 @@ function getNextNightFuryFlightState(currentState, horizontalSpeedSq, verticalSp
   if (currentState === FLIGHT_STATE.GLIDING) {
     if (canDive) return FLIGHT_STATE.DIVING;
     if (canGlide) return FLIGHT_STATE.GLIDING;
-    return FLIGHT_STATE.FLYING;
-  }
-
-  if (currentState === FLIGHT_STATE.DIVING) {
+  } else if (currentState === FLIGHT_STATE.DIVING) {
     if (canGlide) return FLIGHT_STATE.GLIDING;
     if (canDive) return FLIGHT_STATE.DIVING;
-    return FLIGHT_STATE.FLYING;
+  } else {
+    if (canDive) return FLIGHT_STATE.DIVING;
+    if (canGlide) return FLIGHT_STATE.GLIDING;
   }
 
-  if (canDive) return FLIGHT_STATE.DIVING;
-  if (canGlide) return FLIGHT_STATE.GLIDING;
+  if (canHover) return FLIGHT_STATE.HOVERING;
   return FLIGHT_STATE.FLYING;
 }
 
