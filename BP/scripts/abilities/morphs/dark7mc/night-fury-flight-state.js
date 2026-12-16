@@ -172,9 +172,9 @@ function isNightFuryNearGround(player, velocity) {
   );
 }
 
-function shouldCheckNightFuryNearGround(flightState, horizontalSpeedSq) {
-  return flightState === FLIGHT_STATE.HOVERING
-    || horizontalSpeedSq < HOVER_MAX_SPEED_SQ;
+function shouldCheckNightFuryNearGround(horizontalSpeedSq, verticalSpeed) {
+  return horizontalSpeedSq < HOVER_MAX_SPEED_SQ
+    && verticalSpeed > HOVER_MIN_VERTICAL_SPEED;
 }
 
 function updateNightFuryFlightState(player) {
@@ -190,7 +190,7 @@ function updateNightFuryFlightState(player) {
     const velocity = player.getVelocity();
     const horizontalSpeedSq = (velocity.x * velocity.x + velocity.z * velocity.z) * TICKS_PER_SECOND_SQ;
     const verticalSpeed = velocity.y * TICKS_PER_SECOND;
-    const nearGround = shouldCheckNightFuryNearGround(currentState, horizontalSpeedSq)
+    const nearGround = shouldCheckNightFuryNearGround(horizontalSpeedSq, verticalSpeed)
       && isNightFuryNearGround(player, velocity);
 
     nextState = getNextNightFuryFlightState(currentState, horizontalSpeedSq, verticalSpeed, nearGround);
